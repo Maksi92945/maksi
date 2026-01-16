@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мобильная безопасность 2026 | Защита смартфонов от вирусов (Ермаков Максим) </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #5A52D3;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --dark: #121826;
+            --light: #F8FAFF;
+            --gray: #8C92A4;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #0F0B1E 0%, #1A1A2E 50%, #16213E 100%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Particle Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            padding: 40px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(108, 99, 255, 0.15), transparent 70%);
+            z-index: -1;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+
+        .logo-text h1.smaller {
+            font-size: 1.8rem;
+        }
+
+        .logo-text p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* Navigation */
+        .main-nav {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 16px;
+            margin: 40px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--light);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a:hover {
+            background: rgba(108, 99, 255, 0.15);
+        }
+
+        .nav-links a.active {
+            background: rgba(108, 99, 255, 0.25);
+            box-shadow: 0 4px 20px rgba(108, 99, 255, 0.2);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(108, 99, 255, 0.15);
+            transform: rotate(30deg);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .hero-content h2 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(90deg, var(--light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image img:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin-bottom: 100px;
+            position: relative;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .section-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        /* Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(108, 99, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .stat-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .stat-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Image Cards */
+        .image-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .image-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 60px auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+        }
+
+        .timeline-item {
+            margin-bottom: 60px;
+            position: relative;
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+
+        .timeline-year {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            position: absolute;
+            top: 0;
+            right: -70px;
+            box-shadow: 0 5px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .timeline-item:nth-child(even) .timeline-year {
+            left: -70px;
+            right: auto;
+        }
+
+        /* Quiz */
+        .quiz-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px auto;
+            max-width: 800px;
+        }
+
+        .quiz-progress {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 25%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-question {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quiz-option:hover {
+            background: rgba(108, 99, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .quiz-option.selected {
+            background: rgba(108, 99, 255, 0.2);
+            border-color: var(--primary);
+            box-shadow: 0 5px 20px rgba(108, 99, 255, 0.2);
+        }
+
+        .option-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            padding: 60px 0 30px;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(108, 99, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--glass-border);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-image img {
+                transform: none;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 80px;
+            }
+            
+            .timeline-year {
+                left: 0 !important;
+                right: auto !important;
+                top: -10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-content h2 {
+                font-size: 2.5rem;
+            }
+            
+            .quiz-container {
+                padding: 30px 20px;
+            }
+            
+            .logo-text h1 {
+                font-size: 2rem;
+            }
+            
+            .logo-text h1.smaller {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="header-bg"></div>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Мобильная безопасность 2026</h1>
+                    <h1 class="smaller">(Ермаков Максим)</h1>
+                    <p>Современные угрозы и методы защиты ваших устройств</p>
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="#intro" class="active"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="#threats"><i class="fas fa-virus"></i> Угрозы</a></li>
+                    <li><a href="#protection"><i class="fas fa-shield-alt"></i> Защита</a></li>
+                    <li><a href="#stats"><i class="fas fa-chart-bar"></i> Статистика</a></li>
+                    <li><a href="#quiz"><i class="fas fa-brain"></i> Тест</a></li>
+                </ul>
+                <div class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </nav>
+            
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h2>Защитите свой смартфон от киберугроз будущего</h2>
+                    <p>В 2026 году мобильные устройства стали центром нашей цифровой жизни. Узнайте о новейших угрозах и методах защиты, которые помогут сохранить ваши данные в безопасности.</p>
+                    <div style="display: flex; gap: 20px;">
+                        <a href="#threats" style="background: linear-gradient(90deg, var(--primary), var(--accent)); color: white; padding: 16px 32px; border-radius: 12px; text-decoration: none; font-weight: 600; display: inline-block;">Изучить угрозы</a>
+                        <a href="#protection" style="background: rgba(255, 255, 255, 0.1); color: white; padding: 16px 32px; border-radius: 12px; text-decoration: none; font-weight: 600; display: inline-block; border: 1px solid var(--glass-border);">Как защититься</a>
+                    </div>
+                </div>
+                <div class="hero-image floating">
+                    <img src="https://t3.ftcdn.net/jpg/01/04/10/50/360_F_104105045_zi2l7fwzt12RmXrXG3jwTuJhBxa5KhL9.jpg" alt="Защита смартфона от киберугроз">
+                </div>
+            </section>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Intro Section -->
+        <section id="intro" class="content-section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h2 class="section-title">Мобильные угрозы 2026</h2>
+            </div>
+            
+            <div class="image-cards-grid">
+                <div class="image-card">
+                    <div class="card-image">
+                        <img src="https://cdn.gamma.app/txb2or5w4qqmj7h/generated-images/0WRZpZOLDMPkp7vHKEbsQ.png" alt="Искусственный интеллект в кибербезопасности">
+                    </div>
+                    <div class="card-content">
+                        <h3>ИИ-вирусы нового поколения</h3>
+                        <p>В 2026 году вирусы используют машинное обучение для адаптации к системам защиты и обхода традиционных антивирусов. Они анализируют поведение пользователя и меняют свою структуру в реальном времени.</p>
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="card-image">
+                        <img src="https://cdn.gamma.app/txb2or5w4qqmj7h/generated-images/7_ekTf-i8-tyUliM6czCv.png" alt="Квантовые вычисления">
+                    </div>
+                    <div class="card-content">
+                        <h3>Квантовые угрозы</h3>
+                        <p>С развитием квантовых вычислений появляются новые методы взлома шифрования, что требует новых подходов к защите данных. Квантовые компьютеры могут взламывать современные алгоритмы шифрования за минуты.</p>
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="card-image">
+                        <img src="https://www.ec-rs.ru/upload/iblock/540/t8z7dmzfvitf5pfy730j9xfv2o9pb397/0f971536_6ed2_4bd0_9d71_63285b6a78c4.png" alt="Интернет вещей">
+                    </div>
+                    <div class="card-content">
+                        <h3>Атаки через IoT</h3>
+                        <p>Умные устройства становятся новыми векторами атак, через которые злоумышленники получают доступ к смартфонам. От умных часов до домашних камер - все подключенные устройства представляют потенциальную угрозу.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Stats Section -->
+        <section id="stats" class="content-section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h2 class="section-title">Статистика угроз 2026</h2>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number pulse">73%</div>
+                    <h3 class="stat-title">Мобильных атак используют ИИ</h3>
+                    <p>Большинство современных вирусов применяют алгоритмы машинного обучения для обхода защиты и адаптации к новым условиям.</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">2.1x</div>
+                    <h3 class="stat-title">Рост фишинговых атак</h3>
+                    <p>Количество фишинговых атак на мобильные устройства увеличилось более чем в 2 раза за последние 2 года.</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number pulse">89%</div>
+                    <h3 class="stat-title">Утечек через приложения</h3>
+                    <p>Подавляющее большинство утечек данных происходит через мобильные приложения с уязвимостями в коде или API.</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">45 сек</div>
+                    <h3 class="stat-title">Новая атака каждые 45 секунд</h3>
+                    <p>Частота кибератак на мобильные устройства достигла беспрецедентного уровня - почти 2 атаки в минуту.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Threats Section -->
+        <section id="threats" class="content-section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h2 class="section-title">Новейшие угрозы</h2>
+            </div>
+            
+            <div class="image-cards-grid">
+                <div class="image-card">
+                    <div class="card-image">
+                        <img src="https://i.pinimg.com/originals/c9/bf/4b/c9bf4b1c9910043b86e8e7b9ba46c81f.png" alt="Дополненная реальность">
+                    </div>
+                    <div class="card-content">
+                        <h3>AR/VR вирусы</h3>
+                        <p>Вредоносное ПО, использующее уязвимости в приложениях дополненной и виртуальной реальности для кражи биометрических данных и отслеживания движений пользователя.</p>
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="card-image">
+                        <img src="https://avatars.mds.yandex.net/i?id=82cb00017545d9d445d93fe97e2d6a18_l-5252229-images-thumbs&n=13" alt="Блокчейн">
+                    </div>
+                    <div class="card-content">
+                        <h3>Блокчейн-эксплойты</h3>
+                        <p>Атаки на криптокошельки и смарт-контракты через уязвимости в мобильных приложениях для работы с криптовалютами. Используют социальную инженерию и фишинг.</p>
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="card-image">
+                        <img src="https://avatars.mds.yandex.net/get-shedevrum/15258049/img_cca4b77e119311f0895182e5ad6ac9f8/orig" alt="Нейроинтерфейсы">
+                    </div>
+                    <div class="card-content">
+                        <h3>Нейро-интерфейсные атаки</h3>
+                        <p>Экспериментальные вирусы, способные воздействовать на нейроинтерфейсы будущих смартфонов. Могут влиять на восприятие информации и вызывать киберзависимость.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Дополнительные карточки с угрозами -->
+            <div class="image-cards-grid">
+                <div class="image-card">
+                    <div class="card-image">
+                        <img src="https://avatars.mds.yandex.net/i?id=2303abc1c634c6789d99cfc23cd27cc7_l-5342131-images-thumbs&n=13" alt="Шпионское ПО">
+                    </div>
+                    <div class="card-content">
+                        <h3>Продвинутое шпионское ПО</h3>
+                        <p>Программы, которые маскируются под легитимные приложения и незаметно следят за всеми действиями пользователя, перехватывая данные банковских карт, пароли и личные сообщения.</p>
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="card-image">
+                        <img src="https://i.pinimg.com/736x/8e/e9/5c/8ee95c3f6486488bade4158f330fb1be.jpg" alt="Программы-вымогатели">
+                    </div>
+                    <div class="card-content">
+                        <h3>Мобильные программы-вымогатели</h3>
+                        <p>Блокируют доступ к устройству или данным и требуют выкуп за разблокировку. Используют современные алгоритмы шифрования, которые практически невозможно взломать.</p>
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="card-image">
+                        <img src="https://xakep.ru/wp-content/uploads/2016/12/cardbank21.jpg" alt="Банковские трояны">
+                    </div>
+                    <div class="card-content">
+                        <h3>Банковские трояны нового поколения</h3>
+                        <p>Маскируются под банковские приложения и перехватывают SMS с кодами подтверждения, получая полный доступ к финансовым аккаунтам пользователя.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Protection Section -->
+        <section id="protection" class="content-section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h2 class="section-title">Современная защита</h2>
+            </div>
+            
+            <div class="image-cards-grid">
+                <div class="image-card">
+                    <div class="card-image">
+                        <img src="https://regmedia.co.uk/2025/04/23/shutterstock_ai_guard.jpg" alt="Искусственный интеллект">
+                    </div>
+                    <div class="card-content">
+                        <h3>ИИ-антивирусы</h3>
+                        <p>Антивирусные системы, использующие искусственный интеллект для предсказания и блокировки новых угроз в реальном времени. Анализируют поведение приложений и выявляют аномалии.</p>
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="card-image">
+                        <img src="https://thumbs.dreamstime.com/b/abstract-glowing-finger-scanning-hologram-dark-backdrop-fingerprint-identity-concept-d-rendering-232345757.jpg" alt="Биометрическая защита">
+                    </div>
+                    <div class="card-content">
+                        <h3>Биометрическое шифрование</h3>
+                        <p>Защита данных с помощью многофакторной биометрической аутентификации, включающей отпечатки пальцев, распознавание лица и голоса. Данные хранятся в зашифрованном виде локально на устройстве.</p>
+                    </div>
+                </div>
+                
+                <div class="image-card">
+                    <div class="card-image">
+                        <img src="https://media.istockphoto.com/id/1128490298/ru/%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%B0%D1%8F/isometric-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0-%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B9-%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D0%B8-%D0%B8-%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D0%B9-%D0%B2%D0%B0%D1%88%D0%B5%D0%B9-%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%86%D0%B8%D0%B8-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B-%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B0.jpg?s=612x612&w=0&k=20&c=_ibrqpHFoKIDWEnkuIQCvMGALgTbQTD-XXC2t3thK4A=" alt="Защищенные среды">
+                    </div>
+                    <div class="card-content">
+                        <h3>Защищенные среды выполнения</h3>
+                        <p>Изолированные среды выполнения для критически важных приложений, предотвращающие утечки данных даже при взломе операционной системы. Каждое приложение работает в своем "песочнице".</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Дополнительные карточки защиты -->
+            <div class="stats-grid" style="margin-top: 40px;">
+                <div class="stat-card">
+                    <div class="stat-icon" style="font-size: 40px; margin-bottom: 20px; color: var(--accent);">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="stat-title">Децентрализованная защита</h3>
+                    <p>Использование блокчейн-технологий для распределенного хранения и проверки целостности системных файлов. Невозможно подменить файлы без согласия сети.</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="font-size: 40px; margin-bottom: 20px; color: var(--accent);">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="stat-title">Аппаратная защита</h3>
+                    <p>Специальные чипы безопасности в процессорах современных смартфонов, которые обеспечивают криптографическую защиту данных на аппаратном уровне.</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="font-size: 40px; margin-bottom: 20px; color: var(--accent);">
+                        <i class="fas fa-cloud-shield-alt"></i>
+                    </div>
+                    <h3 class="stat-title">Облачная верификация</h3>
+                    <p>Проверка всех устанавливаемых приложений через облачные сервисы безопасности в реальном времени перед установкой на устройство.</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="font-size: 40px; margin-bottom: 20px; color: var(--accent);">
+                        <i class="fas fa-user-lock"></i>
+                    </div>
+                    <h3 class="stat-title">Поведенческий анализ</h3>
+                    <p>Постоянный мониторинг поведения пользователя и приложений для выявления подозрительной активности и предотвращения атак до их реализации.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Timeline -->
+        <section class="content-section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h2 class="section-title">Эволюция мобильных угроз</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="image-card">
+                        <div class="card-image">
+                            <img src="https://s.cq.ru/img/f/e/2024/9/26/392319.jpg" alt="Первые мобильные вирусы">
+                        </div>
+                        <div class="card-content">
+                            <h4>2004-2005</h4>
+                            <p>Первые вирусы для Symbian, Cabir и Commwarrior, распространялись через Bluetooth и MMS. Заражали телефоны Nokia и других производителей.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-year">2004-05</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="image-card">
+                        <div class="card-image">
+                            <img src="https://ggkttd.by/wp-content/uploads/2024/05/qvRhVJePAn4.jpg" alt="XcodeGhost">
+                        </div>
+                        <div class="card-content">
+                            <h4>2015</h4>
+                            <p>XcodeGhost — заражение iOS-приложений через поддельный SDK, затронувшее тысячи пользователей по всему миру. Показало уязвимости даже в защищенной экосистеме Apple.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-year">2015</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="image-card">
+                        <div class="card-image">
+                            <img src="https://habrastorage.org/r/w1560/getpro/habr/upload_files/067/c0b/aa5/067c0baa57f1e4b15bbdc4023b2247ff.png" alt="ИИ-вирусы">
+                        </div>
+                        <div class="card-content">
+                            <h4>2023</h4>
+                            <p>Первые ИИ-вирусы, способные адаптироваться к системам защиты и маскироваться под легитимные процессы. Начало эпохи самообучающихся вредоносных программ.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-year">2023</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="image-card">
+                        <div class="card-image">
+                            <img src="https://www.gov.kz/uploads/2023/9/26/095f930342c37952cc0b4dff22de483e_original.187071.jpg" alt="Будущие угрозы">
+                        </div>
+                        <div class="card-content">
+                            <h4>2026</h4>
+                            <p>Квантово-устойчивые вирусы и атаки через нейроинтерфейсы становятся реальной угрозой для мобильных устройств. Требуются принципиально новые подходы к кибербезопасности.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-year">2026</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Quiz Section -->
+        <section id="quiz" class="content-section fade-in">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h2 class="section-title">Проверьте свои знания</h2>
+            </div>
+            
+            <div class="quiz-container">
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quiz-progress"></div>
+                </div>
+                
+                <div class="quiz-question" id="quiz-question">
+                    Какая технология используется большинством современных мобильных вирусов для обхода защиты?
+                </div>
+                
+                <div class="quiz-options">
+                    <div class="quiz-option" data-correct="true">
+                        <div class="option-icon">A</div>
+                        <div class="option-text">Искусственный интеллект и машинное обучение</div>
+                    </div>
+                    
+                    <div class="quiz-option" data-correct="false">
+                        <div class="option-icon">B</div>
+                        <div class="option-text">Статические алгоритмы шифрования</div>
+                    </div>
+                    
+                    <div class="quiz-option" data-correct="false">
+                        <div class="option-icon">C</div>
+                        <div class="option-text">Традиционные методы социальной инженерии</div>
+                    </div>
+                    
+                    <div class="quiz-option" data-correct="false">
+                        <div class="option-icon">D</div>
+                        <div class="option-text">Атаки грубой силы (brute force)</div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button id="check-answer" style="background: linear-gradient(90deg, var(--primary), var(--accent)); color: white; border: none; padding: 16px 32px; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 1rem;">Проверить ответ</button>
+                </div>
+                
+                <div id="quiz-result" style="margin-top: 30px; display: none; padding: 20px; border-radius: 15px; text-align: center;"></div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Мобильная безопасность 2026</h3>
+                    </div>
+                    <p>Образовательный проект о современных угрозах и методах защиты мобильных устройств.</p>
+                    
+                   
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 20px;">Быстрые ссылки</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="#intro" style="color: var(--gray); text-decoration: none; transition: color 0.3s ease;">Главная</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#threats" style="color: var(--gray); text-decoration: none; transition: color 0.3s ease;">Угрозы</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#protection" style="color: var(--gray); text-decoration: none; transition: color 0.3s ease;">Защита</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#stats" style="color: var(--gray); text-decoration: none; transition: color 0.3s ease;">Статистика</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#quiz" style="color: var(--gray); text-decoration: none; transition: color 0.3s ease;">Тест знаний</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                   
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2026 Мобильная безопасность. Все права защищены. Материалы сайта можно использовать в образовательных целях.</p>
+                <p>Проект выполнен: Ермаков Максим</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Particle Background
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: "#6C63FF" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.3, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#6C63FF",
+                        opacity: 0.1,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "repulse" },
+                        onclick: { enable: true, mode: "push" }
+                    }
+                },
+                retina_detect: true
+            });
+            
+            // Fade-in animations
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(el => fadeInObserver.observe(el));
+            
+            // Quiz functionality
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            const checkAnswerBtn = document.getElementById('check-answer');
+            const quizResult = document.getElementById('quiz-result');
+            const quizProgress = document.getElementById('quiz-progress');
+            const quizQuestion = document.getElementById('quiz-question');
+            
+            let selectedOption = null;
+            let currentQuestion = 1;
+            let correctAnswers = 0;
+            const totalQuestions = 3;
+            
+            const questions = [
+                {
+                    question: "Какая технология используется большинством современных мобильных вирусов для обхода защиты?",
+                    options: [
+                        { text: "Искусственный интеллект и машинное обучение", correct: true },
+                        { text: "Статические алгоритмы шифрования", correct: false },
+                        { text: "Традиционные методы социальной инженерии", correct: false },
+                        { text: "Атаки грубой силы (brute force)", correct: false }
+                    ]
+                },
+                {
+                    question: "Какой метод защиты наиболее эффективен против квантовых угроз?",
+                    options: [
+                        { text: "Традиционное антивирусное ПО", correct: false },
+                        { text: "Квантово-устойчивые алгоритмы шифрования", correct: true },
+                        { text: "Регулярные обновления ОС", correct: false },
+                        { text: "Отключение Bluetooth", correct: false }
+                    ]
+                },
+                {
+                    question: "Что из перечисленного является новейшей угрозой для мобильных устройств?",
+                    options: [
+                        { text: "Вирусы для Symbian", correct: false },
+                        { text: "Атаки через нейроинтерфейсы", correct: true },
+                        { text: "SMS-мошенничество", correct: false },
+                        { text: "Фишинг через email", correct: false }
+                    ]
+                }
+            ];
+            
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    quizOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedOption = this;
+                });
+            });
+            
+            function loadQuestion(questionIndex) {
+                const question = questions[questionIndex];
+                quizQuestion.textContent = question.question;
+                
+                quizOptions.forEach((option, index) => {
+                    option.querySelector('.option-text').textContent = question.options[index].text;
+                    option.setAttribute('data-correct', question.options[index].correct);
+                });
+                
+                // Reset selection
+                quizOptions.forEach(opt => opt.classList.remove('selected'));
+                quizResult.style.display = 'none';
+                selectedOption = null;
+                
+                // Update progress
+                const progress = ((questionIndex + 1) / totalQuestions) * 100;
+                quizProgress.style.width = `${progress}%`;
+            }
+            
+            checkAnswerBtn.addEventListener('click', function() {
+                if (!selectedOption) {
+                    quizResult.textContent = "Пожалуйста, выберите вариант ответа!";
+                    quizResult.style.background = "rgba(255, 101, 132, 0.2)";
+                    quizResult.style.color = "#FF6584";
+                    quizResult.style.border = "1px solid rgba(255, 101, 132, 0.3)";
+                    quizResult.style.display = 'block';
+                    return;
+                }
+                
+                const isCorrect = selectedOption.getAttribute('data-correct') === 'true';
+                
+                if (isCorrect) {
+                    correctAnswers++;
+                    quizResult.innerHTML = `<i class="fas fa-check-circle" style="color: #36D1DC; font-size: 24px; margin-bottom: 10px;"></i><h3>Правильно!</h3><p>Отличный ответ! Вы хорошо разбираетесь в современных угрозах.</p>`;
+                    quizResult.style.background = "rgba(54, 209, 220, 0.1)";
+                    quizResult.style.color = "#36D1DC";
+                    quizResult.style.border = "1px solid rgba(54, 209, 220, 0.3)";
+                } else {
+                    quizResult.innerHTML = `<i class="fas fa-times-circle" style="color: #FF6584; font-size: 24px; margin-bottom: 10px;"></i><h3>Неверно</h3><p>Попробуйте еще раз или изучите материалы сайта.</p>`;
+                    quizResult.style.background = "rgba(255, 101, 132, 0.1)";
+                    quizResult.style.color = "#FF6584";
+                    quizResult.style.border = "1px solid rgba(255, 101, 132, 0.3)";
+                }
+                
+                quizResult.style.display = 'block';
+                
+                // Move to next question after delay
+                setTimeout(() => {
+                    if (currentQuestion < totalQuestions) {
+                        currentQuestion++;
+                        loadQuestion(currentQuestion - 1);
+                    } else {
+                        // Show final results
+                        const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+                        quizResult.innerHTML = `
+                            <i class="fas fa-trophy" style="color: #6C63FF; font-size: 32px; margin-bottom: 15px;"></i>
+                            <h3>Тест завершен!</h3>
+                            <p>Ваш результат: ${correctAnswers} из ${totalQuestions} (${percentage}%)</p>
+                            <p style="margin-top: 15px;">${percentage >= 70 ? 'Отлично! Вы хорошо разбираетесь в мобильной безопасности.' : 'Есть над чем поработать. Изучите материалы сайта и попробуйте снова.'}</p>
+                            <button id="restart-quiz" style="margin-top: 20px; background: linear-gradient(90deg, var(--primary), var(--accent)); color: white; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; cursor: pointer;">Пройти тест еще раз</button>
+                        `;
+                        quizResult.style.background = "rgba(108, 99, 255, 0.1)";
+                        quizResult.style.color = "#6C63FF";
+                        quizResult.style.border = "1px solid rgba(108, 99, 255, 0.3)";
+                        
+                        // Add event listener for restart button
+                        setTimeout(() => {
+                            const restartBtn = document.getElementById('restart-quiz');
+                            if (restartBtn) {
+                                restartBtn.addEventListener('click', function() {
+                                    currentQuestion = 1;
+                                    correctAnswers = 0;
+                                    loadQuestion(0);
+                                });
+                            }
+                        }, 100);
+                    }
+                }, 2000);
+            });
+            
+            // Load first question
+            loadQuestion(0);
+            
+            // Navigation
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    navLinks.forEach(item => item.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Theme toggle (for future enhancement)
+            const themeToggle = document.querySelector('.theme-toggle');
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('light-theme');
+                const icon = this.querySelector('i');
+                if (document.body.classList.contains('light-theme')) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                }
+            });
+            
+            // Update active nav link on scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('.content-section, header');
+                const scrollPosition = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    const sectionId = section.getAttribute('id') || 'intro';
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
